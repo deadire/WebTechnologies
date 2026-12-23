@@ -196,9 +196,9 @@
 
         <div class="d-flex flex-wrap align-items-center gap-3 my-3">
           <div class="input-group qty-group">
-            <button class="btn btn-outline-secondary" type="button" aria-label="Decrease quantity"><i class="bi bi-dash"></i></button>
+            <button class="btn btn-outline-secondary" type="button" aria-label="Decrease quantity" onclick="document.getElementById('qty').stepDown()"><i class="bi bi-dash"></i></button>
             <input type="number" id="qty" class="form-control text-center" value="1" min="1" aria-label="Quantity">
-            <button class="btn btn-outline-secondary" type="button" aria-label="Increase quantity"><i class="bi bi-plus"></i></button>
+            <button class="btn btn-outline-secondary" type="button" aria-label="Increase quantity" onclick="document.getElementById('qty').stepUp()"><i class="bi bi-plus"></i></button>
           </div>
           <button class="btn btn-accent px-4 py-2" type="button" data-add="1"><i class="bi bi-bag"></i> Add to Cart</button>
         </div>

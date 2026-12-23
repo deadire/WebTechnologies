@@ -1,4 +1,5 @@
 const form = document.querySelector('.checkout-form');
+const orderMsg = document.getElementById('orderMsg');
 
 const rules = {
   fullName: /^[A-Za-z][A-Za-z .'-]{2,}$/,
@@ -14,10 +15,15 @@ function check(input) {
 }
 
 form.addEventListener('submit', e => {
+  e.preventDefault();
   const inputs = [...form.querySelectorAll('input, select')];
   if (!inputs.map(check).every(Boolean)) {
-    e.preventDefault();
+    return;
   }
+  cart = [];
+  saveCart();
+  form.reset();
+  orderMsg.textContent = 'Order placed. Thank you!';
 });
 
 form.addEventListener('focusout', e => {

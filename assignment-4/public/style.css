@@ -519,7 +519,7 @@ body {
 }
 
 .field-msg {
-  display: none;
+  visibility: hidden;
   color: #c00;
   font-size: 0.78rem;
 }
@@ -530,7 +530,7 @@ body {
 }
 
 .checkout-form .is-invalid + .field-msg {
-  display: block;
+  visibility: visible;
 }
 
 @media (min-width: 698px) {
