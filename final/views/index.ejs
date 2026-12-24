@@ -85,8 +85,34 @@
         <section class="container-xl mt-5" id="products">
       <h2 class="section-title">Featured Products</h2>
 
-      <% if (products.length === 0) { %>
-        <p class="text-muted">No products available</p>
+      <form class="row g-2 mb-3" action="/#products" method="get">
+        <div class="col-12 col-md-5">
+          <input type="text" name="q" class="form-control rounded-0" placeholder="Search products" aria-label="Search products" value="<%= q %>">
+        </div>
+        <div class="col-6 col-md-3">
+          <select name="category" class="form-select rounded-0" aria-label="Category">
+            <option value="">All categories</option>
+            <% categories.forEach(c => { %>
+              <option value="<%= c %>" <%= c === category ? 'selected' : '' %>><%= c %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-6 col-md-2">
+          <select name="sort" class="form-select rounded-0" aria-label="Sort">
+            <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+            <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+            <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-2">
+          <button class="btn btn-accent w-100 h-100 py-2" type="submit">Search</button>
+        </div>
+      </form>
+
+      <p class="text-muted small">Showing <%= products.length %> of <%= total %> products</p>
+
+      <% if (total === 0) { %>
+        <p class="text-muted"><%= q || category ? 'No products match your search' : 'No products available' %></p>
       <% } else { %>
       <div class="row row-cols-sm-2 row-cols-lg-4 g-4">
         <% products.forEach(product => { %>
@@ -95,13 +121,30 @@
             <a href="/products/<%= product.id %>"><img src="<%= product.image || noImage %>" class="card-img-top" alt="<%= product.name %>"></a>
             <div class="card-body d-flex flex-column">
               <a class="product-title mb-2" href="/products/<%= product.id %>"><%= product.name %></a>
-              <div class="mt-auto mb-3"><span class="price-new"><%= formatPrice(product.price) %></span></div>
+              <div class="mt-auto mb-3">
+                <span class="price-new"><%= formatPrice(product.price) %></span>
+                <% if (product.stock === 0) { %>
+                  <span class="badge text-bg-secondary">Out of stock</span>
+                <% } else if (product.stock < lowStock) { %>
+                  <span class="badge text-bg-warning">Low stock</span>
+                <% } %>
+              </div>
               <button class="btn btn-accent w-100" type="button"><i class="bi bi-bag"></i> Add to Cart</button>
             </div>
           </div>
         </div>
         <% }) %>
       </div>
+
+      <nav class="mt-4" aria-label="Product pages">
+        <ul class="pagination justify-content-center">
+          <li class="page-item <%= page === 1 ? 'disabled' : '' %>"><a class="page-link" href="<%= pageLink(page - 1) %>">Previous</a></li>
+          <% for (let n = 1; n <= totalPages; n++) { %>
+            <li class="page-item <%= n === page ? 'active' : '' %>"><a class="page-link" href="<%= pageLink(n) %>"><%= n %></a></li>
+          <% } %>
+          <li class="page-item <%= page === totalPages ? 'disabled' : '' %>"><a class="page-link" href="<%= pageLink(page + 1) %>">Next</a></li>
+        </ul>
+      </nav>
       <% } %>
     </section>
 

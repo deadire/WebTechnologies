@@ -331,3 +331,18 @@ body {
   font-size: 1.6rem;
   z-index: 1030;
 }
+
+.pagination .page-link {
+  color: var(--accent);
+  border-radius: 0;
+}
+
+.pagination .active .page-link {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.pagination .disabled .page-link {
+  color: #999;
+}
