@@ -1,0 +1,33 @@
+.site-nav {
+  background: #222222;
+}
+
+.cart-link {
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.product-card {
+  border-radius: 0;
+}
+
+.product-card img {
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.price {
+  color: #b80000;
+  font-weight: 700;
+}
+
+.btn-accent {
+  background: #b80000;
+  color: #fff;
+  border-radius: 0;
+}
+
+.btn-accent:hover {
+  background: #8f0000;
+  color: #fff;
+}
