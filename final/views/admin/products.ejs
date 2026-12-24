@@ -2,6 +2,36 @@
 
   <main class="container-xl mt-4">
     <%- include('../partials/admin-bar') %>
+
+    <% if (success.length) { %>
+      <div class="alert alert-success rounded-0"><%= success %></div>
+    <% } %>
+
+    <a class="btn btn-accent mb-3" href="/admin/products/new"><i class="bi bi-plus"></i> Add Product</a>
+
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <% products.forEach(product => { %>
+          <tr>
+            <td><a class="product-title" href="/products/<%= product.id %>"><%= product.name %></a></td>
+            <td><%= product.category %></td>
+            <td class="text-nowrap"><%= formatPrice(product.price) %></td>
+            <td><%= product.stock %></td>
+            <td>
+              <form class="d-flex gap-2" action="/admin/products/<%= product.id %>/delete" method="post">
+                <a class="btn btn-sm btn-outline-secondary rounded-0" href="/admin/products/<%= product.id %>/edit">Edit</a>
+                <button class="btn btn-sm btn-accent" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
   </main>
 
 <%- include('../partials/footer') %>

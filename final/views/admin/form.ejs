@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+
+  <main class="container-xl mt-4">
+    <%- include('../partials/admin-bar') %>
+
+    <% if (errors.length) { %>
+      <div class="alert alert-danger rounded-0">
+        <% errors.forEach(error => { %><div><%= error %></div><% }) %>
+      </div>
+    <% } %>
+
+    <form class="row g-3" action="<%= action %>" method="post">
+      <div class="col-12">
+        <label class="form-label fw-semibold" for="name">Name</label>
+        <input type="text" id="name" name="name" class="form-control rounded-0" value="<%= product.name %>">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold" for="price">Price (Rs)</label>
+        <input type="text" id="price" name="price" class="form-control rounded-0" value="<%= product.price %>">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold" for="category">Category</label>
+        <select id="category" name="category" class="form-select rounded-0">
+          <option value="">Choose a category</option>
+          <% categories.forEach(c => { %>
+            <option value="<%= c %>" <%= c === product.category ? 'selected' : '' %>><%= c %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold" for="stock">Stock</label>
+        <input type="text" id="stock" name="stock" class="form-control rounded-0" value="<%= product.stock %>">
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold" for="image">Image URL</label>
+        <input type="text" id="image" name="image" class="form-control rounded-0" value="<%= product.image %>">
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold" for="description">Description</label>
+        <textarea id="description" name="description" rows="4" class="form-control rounded-0"><%= product.description %></textarea>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-accent px-4 py-2" type="submit">Save</button>
+        <a class="btn btn-outline-secondary rounded-0 px-4 py-2" href="/admin/products">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+<%- include('../partials/footer') %>
