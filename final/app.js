@@ -1,6 +1,8 @@
 require('dotenv').config({ quiet: true });
 const path = require('path');
 const express = require('express');
+const session = require('express-session');
+const flash = require('connect-flash');
 const connectDB = require('./db');
 
 const app = express();
@@ -14,7 +16,17 @@ app.locals.formatPrice = price => 'Rs ' + price.toLocaleString('en-US', {
 });
 
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.urlencoded({ extended: false })); // reads form data into req.body
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true }
+}));
+app.use(flash());
+
 app.use('/', require('./routes/shop'));
+app.use('/admin', require('./routes/admin'));
 
 // no route matched
 app.use((req, res) => {

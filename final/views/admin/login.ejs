@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+
+  <main class="container-xl mt-4">
+    <%- include('../partials/admin-bar') %>
+
+    <% if (error.length) { %>
+      <div class="alert alert-danger rounded-0"><%= error %></div>
+    <% } %>
+
+    <form class="col-md-5" action="/admin/login" method="post">
+      <label class="form-label fw-semibold" for="password">Password</label>
+      <input type="password" id="password" name="password" class="form-control rounded-0 mb-3">
+      <button class="btn btn-accent px-4 py-2" type="submit">Login</button>
+    </form>
+  </main>
+
+<%- include('../partials/footer') %>
