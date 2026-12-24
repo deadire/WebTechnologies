@@ -7,8 +7,25 @@ const app = express();
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+// available in every EJS view
+app.locals.noImage = 'https://placehold.co/600x600/f2f2f2/333333?text=No+Image';
+app.locals.formatPrice = price => 'Rs ' + price.toLocaleString('en-US', {
+  minimumFractionDigits: 2, maximumFractionDigits: 2
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', require('./routes/shop'));
+
+// no route matched
+app.use((req, res) => {
+  res.status(404).render('error', { title: 'Page not found', message: 'Sorry, this page does not exist.' });
+});
+
+// error handler: four parameters, always last
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render('error', { title: 'Something went wrong', message: 'Please try again later.' });
+});
 
 const PORT = process.env.PORT || 3000;
 connectDB().then(() => {

@@ -1,11 +1,10 @@
 <%- include('partials/header') %>
 
-
     <div class="breadcrumb-bar py-2">
     <div class="container-xl">
       <a href="/" aria-label="Home"><i class="bi bi-house"></i></a>
       <i class="bi bi-chevron-right mx-2 small"></i>
-      <span>Apple AirPods Pro 3 with MagSafe Charging Case (USB-C)</span>
+      <span><%= product.name %></span>
     </div>
   </div>
 
@@ -15,8 +14,8 @@
 
             <div class="col-12 col-md-5">
         <div class="gallery-main">
-          <img src="https://placehold.co/700x700/ffffff/333333?text=AirPods+Pro+3" class="img-fluid" alt="Apple AirPods Pro 3 with MagSafe Charging Case">
-          <p class="small mb-0 mt-2">Apple AirPods Pro 3 with MagSafe Charging Case (USB-C)</p>
+          <img src="<%= product.image || noImage %>" class="img-fluid" alt="<%= product.name %>">
+          <p class="small mb-0 mt-2"><%= product.name %></p>
         </div>
         <div class="gallery-thumbs d-flex gap-2 mt-2">
           <img src="https://placehold.co/150x150/ffffff/333333?text=1" alt="Thumbnail 1">
@@ -26,7 +25,7 @@
       </div>
 
             <div class="col-12 col-md-7">
-        <h1 class="h4 fw-semibold">Apple AirPods Pro 3 with MagSafe Charging Case (USB-C)</h1>
+        <h1 class="h4 fw-semibold"><%= product.name %></h1>
 
         <div class="d-flex align-items-center gap-3 text-muted small my-3">
           <span><i class="bi bi-star"></i><i class="bi bi-star"></i><i class="bi bi-star"></i><i class="bi bi-star"></i><i class="bi bi-star"></i></span>
@@ -34,10 +33,11 @@
         </div>
 
         <div class="product-price d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
-          <div><span class="price-old">Rs 89,900</span><span class="price-new">Rs 69,900</span></div>
+          <div><span class="price-new"><%= formatPrice(product.price) %></span></div>
           <div class="small text-end">
             <div><i class="bi bi-truck"></i> Same Day Delivery</div>
-            <div class="text-muted">SKU#: Airpods-pro-3</div>
+            <div class="text-muted">Category: <%= product.category %></div>
+            <div class="fw-bold"><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></div>
           </div>
         </div>
 
@@ -74,20 +74,7 @@
 
       <div class="tab-content py-4">
         <div class="tab-pane fade show active" id="details" role="tabpanel" aria-labelledby="details-tab" tabindex="0">
-          <h2 class="h5">Better noise control</h2>
-          <p>Active noise cancellation quiets the world around you so you can focus on music, calls or work. Switch to transparency mode when you need to hear what is going on nearby.</p>
-
-          <h2 class="h5">Clear calls</h2>
-          <p>Microphones that point toward your voice reduce background noise, so people on the other end hear you clearly on a bus, in a cafe or on the street.</p>
-
-          <h2 class="h5">Fit and comfort</h2>
-          <p>Several ear tip sizes are included to help you find a secure, comfortable fit for long listening sessions and workouts.</p>
-
-          <h2 class="h5">Sweat and water resistance</h2>
-          <p>Built to handle dust, sweat and light rain, so they can come along for runs and gym sessions.</p>
-
-          <h2 class="h5">Charging case</h2>
-          <p>The MagSafe charging case with a USB-C port tops up the earbuds quickly and keeps them protected when you are on the move.</p>
+          <p><%= product.description %></p>
 
           <div class="disclaimer mt-5">
             <strong>Disclaimer</strong>
@@ -100,13 +87,9 @@
           <div class="table-responsive">
             <table class="table table-striped" style="max-width: 600px;">
               <tbody>
-                <tr><th scope="row">Brand</th><td>Apple</td></tr>
-                <tr><th scope="row">Model</th><td>AirPods Pro 3</td></tr>
-                <tr><th scope="row">Connectivity</th><td>Bluetooth</td></tr>
-                <tr><th scope="row">Charging case</th><td>MagSafe, USB-C</td></tr>
-                <tr><th scope="row">Noise control</th><td>Active noise cancellation, transparency mode</td></tr>
-                <tr><th scope="row">Water resistance</th><td>Dust, sweat and water resistant</td></tr>
-                <tr><th scope="row">Warranty</th><td>As per store policy</td></tr>
+                <tr><th scope="row">Name</th><td><%= product.name %></td></tr>
+                <tr><th scope="row">Category</th><td><%= product.category %></td></tr>
+                <tr><th scope="row">Price</th><td><%= formatPrice(product.price) %></td></tr>
               </tbody>
             </table>
           </div>

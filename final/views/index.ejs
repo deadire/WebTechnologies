@@ -1,7 +1,6 @@
 <%- include('partials/header') %>
 
 
-
   <main>
         <section class="container-xl mt-4">
       <div class="row g-4">
@@ -86,97 +85,24 @@
         <section class="container-xl mt-5" id="products">
       <h2 class="section-title">Featured Products</h2>
 
+      <% if (products.length === 0) { %>
+        <p class="text-muted">No products available</p>
+      <% } else { %>
       <div class="row row-cols-sm-2 row-cols-lg-4 g-4">
-
+        <% products.forEach(product => { %>
         <div class="col">
           <div class="card h-100 product-card">
-            <a href="/products/1"><img src="https://placehold.co/600x600/f2f2f2/333333?text=AirPods+Pro+3" class="card-img-top" alt="Apple AirPods Pro 3"></a>
+            <a href="/products/<%= product.id %>"><img src="<%= product.image || noImage %>" class="card-img-top" alt="<%= product.name %>"></a>
             <div class="card-body d-flex flex-column">
-              <a class="product-title mb-2" href="/products/1">Apple AirPods Pro 3 with MagSafe Charging Case (USB-C)</a>
-              <div class="mt-auto mb-3"><span class="price-old">Rs 89,900</span><span class="price-new">Rs 69,900</span></div>
+              <a class="product-title mb-2" href="/products/<%= product.id %>"><%= product.name %></a>
+              <div class="mt-auto mb-3"><span class="price-new"><%= formatPrice(product.price) %></span></div>
               <button class="btn btn-accent w-100" type="button"><i class="bi bi-bag"></i> Add to Cart</button>
             </div>
           </div>
         </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="#"><img src="https://placehold.co/600x600/f2f2f2/333333?text=Dell+Inspiron+15" class="card-img-top" alt="Dell Inspiron 15 laptop"></a>
-            <div class="card-body d-flex flex-column">
-              <a class="product-title mb-2" href="#">Dell Inspiron 15 (Core i5, 8GB RAM, 512GB SSD)</a>
-              <div class="mt-auto mb-3"><span class="price-old">Rs 149,000</span><span class="price-new">Rs 135,000</span></div>
-              <button class="btn btn-accent w-100" type="button"><i class="bi bi-bag"></i> Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="#"><img src="https://placehold.co/600x600/f2f2f2/333333?text=HP+Pavilion+14" class="card-img-top" alt="HP Pavilion 14 laptop"></a>
-            <div class="card-body d-flex flex-column">
-              <a class="product-title mb-2" href="#">HP Pavilion 14 (Ryzen 5, 16GB RAM, 512GB SSD)</a>
-              <div class="mt-auto mb-3"><span class="price-new">Rs 149,500</span></div>
-              <button class="btn btn-accent w-100" type="button"><i class="bi bi-bag"></i> Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="#"><img src="https://placehold.co/600x600/f2f2f2/333333?text=Galaxy+A55" class="card-img-top" alt="Samsung Galaxy A55 smartphone"></a>
-            <div class="card-body d-flex flex-column">
-              <a class="product-title mb-2" href="#">Samsung Galaxy A55 (8GB / 256GB)</a>
-              <div class="mt-auto mb-3"><span class="price-old">Rs 129,999</span><span class="price-new">Rs 119,999</span></div>
-              <button class="btn btn-accent w-100" type="button"><i class="bi bi-bag"></i> Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="#"><img src="https://placehold.co/600x600/f2f2f2/333333?text=iPhone+14" class="card-img-top" alt="Apple iPhone 14"></a>
-            <div class="card-body d-flex flex-column">
-              <a class="product-title mb-2" href="#">Apple iPhone 14 (128GB)</a>
-              <div class="mt-auto mb-3"><span class="price-new">Rs 215,000</span></div>
-              <button class="btn btn-accent w-100" type="button"><i class="bi bi-bag"></i> Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="#"><img src="https://placehold.co/600x600/f2f2f2/333333?text=Galaxy+Tab+A9%2B" class="card-img-top" alt="Samsung Galaxy Tab A9+ tablet"></a>
-            <div class="card-body d-flex flex-column">
-              <a class="product-title mb-2" href="#">Samsung Galaxy Tab A9+ (4GB / 64GB)</a>
-              <div class="mt-auto mb-3"><span class="price-old">Rs 64,999</span><span class="price-new">Rs 59,999</span></div>
-              <button class="btn btn-accent w-100" type="button"><i class="bi bi-bag"></i> Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="#"><img src="https://placehold.co/600x600/f2f2f2/333333?text=Smartwatch" class="card-img-top" alt="AMOLED smartwatch"></a>
-            <div class="card-body d-flex flex-column">
-              <a class="product-title mb-2" href="#">Fitness Smartwatch with AMOLED Display</a>
-              <div class="mt-auto mb-3"><span class="price-new">Rs 18,500</span></div>
-              <button class="btn btn-accent w-100" type="button"><i class="bi bi-bag"></i> Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="#"><img src="https://placehold.co/600x600/f2f2f2/333333?text=Laptop+Backpack" class="card-img-top" alt="Laptop backpack"></a>
-            <div class="card-body d-flex flex-column">
-              <a class="product-title mb-2" href="#">Targus 15.6" Laptop Backpack</a>
-              <div class="mt-auto mb-3"><span class="price-old">Rs 9,499</span><span class="price-new">Rs 7,999</span></div>
-              <button class="btn btn-accent w-100" type="button"><i class="bi bi-bag"></i> Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
+        <% }) %>
       </div>
+      <% } %>
     </section>
 
         <section class="container-xl mt-5">
