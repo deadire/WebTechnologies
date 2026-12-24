@@ -39,18 +39,18 @@ router.post('/logout', (req, res, next) => {
   });
 });
 
-// runs for every route that has :id in it
-router.param('id', (req, res, next, id) => {
-  if (!mongoose.isValidObjectId(id)) return notFound(res);
+// runs first for every route with :id and finds that product
+router.param('id', async (req, res, next, id) => {
+  const product = mongoose.isValidObjectId(id) ? await Product.findById(id) : null;
+  if (!product) {
+    return res.status(404).render('error', {
+      title: 'Product not found',
+      message: 'Sorry, this product does not exist.'
+    });
+  }
+  req.product = product;
   next();
 });
-
-function notFound(res) {
-  res.status(404).render('error', {
-    title: 'Product not found',
-    message: 'Sorry, this product does not exist.'
-  });
-}
 
 // takes only the fields we allow; an empty stock box is ignored
 function readForm(req) {
@@ -68,6 +68,7 @@ async function getErrors(data) {
   }
 }
 
+// the same form is used for add and edit; status is 422 when there are errors
 function showForm(res, title, action, product, errors = []) {
   const categories = Product.schema.path('category').enumValues;
   res.status(errors.length ? 422 : 200)
@@ -86,26 +87,22 @@ router.get('/products/new', (req, res) => {
 router.post('/products', async (req, res) => {
   const data = readForm(req);
   const errors = await getErrors(data);
-  if (errors.length) return showForm(res, 'Add Product', '/admin/products', req.body ?? {}, errors);
+  if (errors.length) return showForm(res, 'Add Product', '/admin/products', data, errors);
 
   await Product.create(data);
   req.flash('success', 'Product created');
   res.redirect('/admin/products');
 });
 
-router.get('/products/:id/edit', async (req, res) => {
-  const product = await Product.findById(req.params.id);
-  if (!product) return notFound(res);
-  showForm(res, 'Edit Product', `/admin/products/${product.id}`, product);
+router.get('/products/:id/edit', (req, res) => {
+  showForm(res, 'Edit Product', `/admin/products/${req.params.id}`, req.product);
 });
 
 router.post('/products/:id', async (req, res) => {
   const { id } = req.params;
-  if (!await Product.exists({ _id: id })) return notFound(res);
-
   const data = readForm(req);
   const errors = await getErrors(data);
-  if (errors.length) return showForm(res, 'Edit Product', `/admin/products/${id}`, req.body ?? {}, errors);
+  if (errors.length) return showForm(res, 'Edit Product', `/admin/products/${id}`, data, errors);
 
   await Product.findByIdAndUpdate(id, data, { runValidators: true });
   req.flash('success', 'Product updated');
@@ -113,8 +110,7 @@ router.post('/products/:id', async (req, res) => {
 });
 
 router.post('/products/:id/delete', async (req, res) => {
-  const product = await Product.findByIdAndDelete(req.params.id);
-  if (!product) return notFound(res);
+  await Product.findByIdAndDelete(req.params.id);
   req.flash('success', 'Product deleted');
   res.redirect('/admin/products');
 });
